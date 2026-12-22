@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f47721"><title>ESI Telemedicine | Demo</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brand-mark">ESI</div><div><strong>ESI Telemedicine</strong><span>Beneficiary verification demo</span></div></div><span class="environment"><i></i> DEMO ENVIRONMENT</span></header>
+<main class="page">
+<section class="intro"><p class="eyebrow">BENEFICIARY SERVICES</p><h1>Verify your ESI details</h1><p class="intro-copy">Enter your Insurance Person number and registered mobile number to receive a one-time password.</p></section>
+<section class="card"><div class="step-heading"><div><span class="step-number">1</span><h2>Beneficiary details</h2></div><span class="step-state" id="requestState">Not started</span></div>
+<form id="requestForm"><label for="insuranceNumber">Insurance Person (IP) number</label><input id="insuranceNumber" inputmode="numeric" autocomplete="off" maxlength="50" placeholder="Enter your IP number" required><label for="mobile">Registered mobile number</label><input id="mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="Enter your registered mobile number" required><button class="button primary" id="requestButton">Send OTP</button></form>
+<div class="notice" id="requestNotice" role="status">Your mobile number must match the number registered with ESI.</div></section>
+<section class="card"><div class="step-heading"><div><span class="step-number">2</span><h2>OTP verification</h2></div><span class="step-state" id="verifyState">Waiting for OTP</span></div>
+<div class="challenge-row"><div><span class="muted-label">Active challenge</span><code id="challengeDisplay">No challenge created</code></div><button class="text-button" id="copyChallenge" disabled>Copy ID</button></div>
+<form id="verifyForm"><label for="otp">One-time password</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP" required><button class="button primary" id="verifyButton" disabled>Verify OTP</button></form>
+<div class="actions"><button class="button secondary" id="resendButton" disabled>Resend OTP</button><span class="countdown" id="resendCountdown">Resend becomes available after 30 seconds.</span></div>
+<div class="notice" id="verifyNotice" role="status">Request an OTP to start verification.</div></section>
+<section class="result-card" id="resultCard" hidden><div class="success-icon">✓</div><div><h2>Mobile number verified</h2><p id="resultText">Verification completed successfully.</p></div></section>
+<details class="settings"><summary>Demo connection settings</summary><div class="settings-body"><label for="apiBase">API base URL</label><input id="apiBase" value="http://localhost:5000/api/v1" spellcheck="false"><p>Change this if your backend runs on another host or port. The browser must be allowed by backend CORS.</p><button class="button secondary small" id="healthButton">Check API health</button><span id="healthStatus" class="health-status"></span></div></details>
+<section class="debug-card"><div class="debug-heading"><div><p class="eyebrow">DEVELOPER VIEW</p><h2>Latest API response</h2></div><button id="clearLog" class="text-button">Clear</button></div><div class="response-meta"><span id="httpStatus">No request yet</span><span id="responseTime"></span></div><pre id="responseBody">API responses will appear here.</pre></section>
+<footer>Demo interface for ESI telemedicine integration. Use test beneficiary records only.</footer>
+</main><script src="js/app.js"></script></body></html>
